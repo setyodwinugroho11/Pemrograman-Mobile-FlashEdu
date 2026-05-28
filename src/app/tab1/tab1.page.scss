@@ -1,0 +1,87 @@
+ion-content {
+  --background: #f8fafc;
+}
+
+
+
+.main-content {
+  h2 {
+    font-weight: 900;
+    font-size: 22px;
+    color: #1e293b;
+    margin-bottom: 25px;
+    padding-left: 5px;
+  }
+}
+
+.menu-card {
+  margin: 0 0 20px 0;
+  border-radius: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  background: white;
+
+  .card-layout {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .icon-wrapper {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 18px;
+    flex-shrink: 0;
+    
+    ion-icon {
+      font-size: 32px;
+      color: white;
+    }
+  }
+
+  .card-text {
+    flex-grow: 1;
+
+    h3 {
+      font-weight: 800;
+      font-size: 18px;
+      color: #1e293b;
+      margin: 0 0 6px 0;
+    }
+    p {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+
+  .arrow-icon {
+    font-size: 24px;
+    color: #cbd5e1;
+  }
+  
+  /* Latihan Card Styling */
+  &.latihan-card {
+    .icon-wrapper {
+      background: linear-gradient(135deg, #10b981, #34d399); /* Green */
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+  }
+
+  /* Ujian Card Styling */
+  &.ujian-card {
+    .icon-wrapper {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24); /* Orange/Yellow for Exam */
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    }
+  }
+}
+
+.menu-card:active {
+  transform: scale(0.97);
+  transition: transform 0.2s ease;
+}

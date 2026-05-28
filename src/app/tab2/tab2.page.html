@@ -1,17 +1,76 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+<ion-content>
+  <!-- HERO SECTION -->
+  <div class="hero-section">
+    <div class="hero-content" style="display: flex; justify-content: space-between; align-items: flex-start;">
+      <div>
+        <h1>Mode Latihan 📚</h1>
+        <p>Belajar dan kenali tumpukan kartu materi secara bertahap dan santai.</p>
+      </div>
+      <ion-button fill="clear" color="light" (click)="showTutorial()" style="margin: 0; --padding-end: 0;">
+        <ion-icon slot="icon-only" name="bulb-outline" style="font-size: 28px;"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="ion-padding">
+    
+    <!-- INPUT -->
+    <ion-card class="input-card">
+      <ion-card-content>
+        <ion-input label="Pertanyaan" labelPlacement="floating" fill="solid" class="md-input" [(ngModel)]="pertanyaan"></ion-input>
+        <div class="spacing"></div>
+        <ion-input label="Jawaban" labelPlacement="floating" fill="solid" class="md-input" [(ngModel)]="jawaban"></ion-input>
+        
+        <ion-button expand="block" shape="round" color="primary" class="ion-margin-top" (click)="tambahKartu()">
+          <ion-icon name="add" slot="start"></ion-icon>
+          Simpan Ke Tumpukan
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- FLASHCARD -->
+    <div *ngIf="cards.length > 0" class="card-container">
+      <!-- HEADER CARD LIST -->
+      <div class="card-header">
+        <ion-chip color="medium">
+          <ion-icon name="layers"></ion-icon>
+          <ion-label>{{ currentIndex + 1 }} / {{ cards.length }}</ion-label>
+        </ion-chip>
+        <ion-button color="danger" fill="clear" shape="round" size="small" (click)="hapusKartu()" class="delete-btn">
+          <ion-icon name="trash" slot="start"></ion-icon>
+          Hapus
+        </ion-button>
+      </div>
+
+      <!-- CARD -->
+      <div class="card md-elevation" [class.flipped]="cards[currentIndex].showJawaban" (click)="toggleCard(cards[currentIndex])">
+        <div class="front">
+          {{ cards[currentIndex].pertanyaan }}
+        </div>
+        <div class="back">
+          {{ cards[currentIndex].jawaban }}
+        </div>
+      </div>
+
+      <!-- NAVIGATION -->
+      <div class="nav-buttons">
+        <ion-fab-button color="light" (click)="prevCard()">
+          <ion-icon name="chevron-back"></ion-icon>
+        </ion-fab-button>
+        <ion-fab-button color="primary" (click)="nextCard()">
+          <ion-icon name="chevron-forward"></ion-icon>
+        </ion-fab-button>
+      </div>
+
+    </div>
+
+    <!-- KOSONG -->
+    <div *ngIf="cards.length === 0" class="empty-state">
+      <ion-icon name="cube-outline" color="medium"></ion-icon>
+      <p>Tumpukan kartu latihanmu masih kosong.</p>
+    </div>
+
+  </div>
 </ion-content>

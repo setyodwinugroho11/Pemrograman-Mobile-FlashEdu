@@ -1,3 +1,16 @@
 <ion-app>
+  <!-- Main content router -->
   <ion-router-outlet></ion-router-outlet>
+
+  <!-- SPLASH SCREEN OVERLAY -->
+  <div *ngIf="showSplash" class="splash-screen" [class.fade-out]="fadeOut">
+    <div class="splash-content">
+      <img src="assets/icons/icon-512.webp" alt="App Logo" class="splash-logo" />
+      <h1 class="splash-title">FlashEdu</h1>
+      <p class="splash-subtitle">Cara Pintar Mengasah Hafalan</p>
+      
+      <!-- Loading spinner (optional) -->
+      <ion-spinner name="crescent" color="light" class="splash-spinner"></ion-spinner>
+    </div>
+  </div>
 </ion-app>

@@ -1,17 +1,172 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- HERO SECTION -->
+  <div class="hero-section">
+    <div class="hero-content" style="position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+        <div>
+          <h1>Evaluasi Ujian 🎓</h1>
+          <p>Tantang dirimu dengan waktu! Uji ketepatan dan kecepatan hafalanmu.</p>
+        </div>
+        <ion-button fill="clear" color="light" (click)="showTutorial()" style="margin: 0; --padding-end: 0; z-index: 10;">
+          <ion-icon slot="icon-only" name="bulb-outline" style="font-size: 28px;"></ion-icon>
+        </ion-button>
+      </div>
+      
+      <!-- timer chip for test mode -->
+      <div *ngIf="mode === 'test'" style="margin-top: 15px;">
+        <ion-chip color="light" [class.danger-chip]="timeRemaining <= 30 && timeRemaining > 0">
+          <ion-icon name="time"></ion-icon>
+          <ion-label><b>{{ formattedTime }}</b></ion-label>
+        </ion-chip>
+      </div>
+    </div>
+  </div>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+  <!-- ========================
+       SETUP MODE
+       ======================== -->
+  <div *ngIf="mode === 'setup'" class="setup-mode">
+    <div class="ion-padding">
+      <p class="desc ion-text-center">Ambil sumber data kartu dari mode latihan atau buat secara manual.</p>
+      
+      <ion-button expand="block" shape="round" color="primary" fill="outline" (click)="loadFromTab2()">
+        <ion-icon name="cloud-download-outline" slot="start"></ion-icon>
+        Impor dari Mode Latihan
+      </ion-button>
+
+      <!-- Atau manual -->
+      <div class="divider"><span>ATAU MASUKKAN MANUAL</span></div>
+
+      <ion-card class="manual-card">
+        <ion-card-content>
+          <ion-input label="Pertanyaan Baru" labelPlacement="floating" fill="solid" class="md-input" [(ngModel)]="pertanyaan"></ion-input>
+          <div class="spacing"></div>
+          <ion-input label="Jawaban Baru" labelPlacement="floating" fill="solid" class="md-input" [(ngModel)]="jawaban"></ion-input>
+          <ion-button expand="block" shape="round" color="primary" fill="clear" class="add-btn ion-margin-top" (click)="addCustomCard()">
+            <ion-icon name="add" slot="start"></ion-icon> Tambah Soal
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Card list preview -->
+      <div class="preview-list" *ngIf="testCards.length > 0">
+        <h3>Daftar Soal Ujian ({{testCards.length}} Kartu)</h3>
+        <ion-list lines="full">
+          <ion-item *ngFor="let card of testCards; let i = index">
+            <ion-label>
+              <h2>{{card.pertanyaan}}</h2>
+            </ion-label>
+            <ion-button color="danger" fill="clear" slot="end" (click)="removeCustomCard(i)">
+              <ion-icon name="trash"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-list>
+      </div>
+
+      <!-- TIMER CONFIG AND START -->
+      <ion-card class="timer-config-card" *ngIf="testCards.length > 0">
+        <ion-card-content>
+          <ion-item lines="none" class="timer-item">
+            <ion-label>Batas Waktu (Menit)</ion-label>
+            <ion-input type="number" [(ngModel)]="durationMinutes" slot="end" class="time-input" fill="solid"></ion-input>
+          </ion-item>
+          <ion-button expand="block" shape="round" color="primary" size="large" class="start-btn ion-margin-top" (click)="startTest()">
+            <ion-icon name="play-circle" slot="start"></ion-icon>
+            MULAI UJIAN
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+
+    </div>
+  </div>
+
+
+  <!-- ========================
+       TEST MODE
+       ======================== -->
+  <div *ngIf="mode === 'test'" class="test-mode ion-padding">
+    
+    <div class="header-test">
+      <ion-chip color="medium">
+        <ion-label>Soal {{currentCardIndex + 1}} dari {{testCards.length}}</ion-label>
+      </ion-chip>
+    </div>
+
+    <!-- FLASHCARD MOCK -->
+    <div class="card-container">
+      <div class="card md-elevation" [class.flipped]="testCards[currentCardIndex].showJawaban">
+        
+        <!-- FRONT -->
+        <div class="front">
+          {{ testCards[currentCardIndex].pertanyaan }}
+        </div>
+        
+        <!-- BACK -->
+        <div class="back" [class.correct-back]="isCorrect" [class.incorrect-back]="!isCorrect">
+          <div class="result-icon">
+            <ion-icon [name]="isCorrect ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+          </div>
+          <h3>{{ isCorrect ? 'BENAR!' : 'SALAH!' }}</h3>
+          <p class="ion-no-margin ion-margin-top">Jawaban Asli:</p>
+          <div class="actual-answer">{{ testCards[currentCardIndex].jawaban }}</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ANSWER INPUT -->
+    <div class="answer-section" *ngIf="!isAnswerChecked">
+      <ion-input label="Jawabanmu" labelPlacement="floating" fill="solid" class="md-input answer-input" [(ngModel)]="userAnswer" (keyup.enter)="submitAnswer()"></ion-input>
+      <ion-button expand="block" size="large" shape="round" color="primary" class="submit-ans-btn ion-margin-top" (click)="submitAnswer()">Kunci Jawaban</ion-button>
+    </div>
+
+    <div class="next-section" *ngIf="isAnswerChecked">
+      <ion-button expand="block" size="large" shape="round" color="primary" fill="outline" class="next-btn" (click)="nextQuestion()">
+        {{ currentCardIndex < testCards.length - 1 ? 'Soal Selanjutnya ⏭' : 'Lihat Hasil 🏁' }}
+      </ion-button>
+    </div>
+
+  </div>
+
+
+  <!-- ========================
+       RESULT MODE
+       ======================== -->
+  <div *ngIf="mode === 'result'" class="result-mode ion-padding">
+    <div class="result-container">
+      <h2 class="ion-margin-bottom">Ujian Selesai! 🎉</h2>
+      
+      <div class="score-circle md-elevation">
+        <h1>{{ scoreNum }}</h1>
+        <p>SKOR AKHIR</p>
+      </div>
+
+      <ion-card class="stats-card">
+        <ion-list lines="none">
+          <ion-item>
+            <ion-icon name="checkmark-circle" color="success" slot="start"></ion-icon>
+            <ion-label>Benar</ion-label>
+            <span slot="end" class="stat-text correct-text">{{correctCount}}</span>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="close-circle" color="danger" slot="start"></ion-icon>
+            <ion-label>Salah</ion-label>
+            <span slot="end" class="stat-text incorrect-text">{{incorrectCount}}</span>
+          </ion-item>
+          <ion-item>
+            <ion-icon name="layers" color="medium" slot="start"></ion-icon>
+            <ion-label>Total</ion-label>
+            <span slot="end" class="stat-text">{{testCards.length}}</span>
+          </ion-item>
+        </ion-list>
+      </ion-card>
+
+      <ion-button expand="block" shape="round" color="primary" class="retry-btn" (click)="retry()">
+        <ion-icon name="refresh" slot="start"></ion-icon>
+        Ulangi Evaluasi
+      </ion-button>
+    </div>
+  </div>
+
 </ion-content>

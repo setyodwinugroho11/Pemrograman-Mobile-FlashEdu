@@ -34,4 +34,39 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* @import "@ionic/angular/css/palettes/dark.system.css"; */
+
+.hero-section {
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  color: white;
+  padding: 40px 20px 30px;
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.15);
+  margin-bottom: 25px;
+}
+
+.hero-content {
+  h1 {
+    font-size: 32px;
+    font-weight: 900;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.5px;
+  }
+  p {
+    font-size: 15px;
+    opacity: 0.9;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+/* Tutorial Alert Styles */
+ion-alert.tutorial-alert {
+  white-space: pre-wrap !important;
+}
+
+ion-alert.tutorial-alert .alert-message {
+  white-space: pre-wrap !important;
+  text-align: left !important;
+}

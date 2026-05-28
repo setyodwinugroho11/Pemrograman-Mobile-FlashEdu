@@ -1,17 +1,41 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content>
+  <!-- HERO SECTION -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1>Halo, Pelajar! 👋</h1>
+      <p>Selamat datang di FlashEdu. Mari asah daya ingatmu hari ini untuk masa depan yang lebih cerah!</p>
+    </div>
+  </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="main-content ion-padding">
+    <h2>Pilih Aktivitasmu</h2>
+    
+    <!-- MODE LATIHAN -->
+    <ion-card class="menu-card latihan-card" button routerLink="/tabs/tab2" detail="false">
+      <div class="card-layout">
+        <div class="icon-wrapper">
+          <ion-icon name="albums"></ion-icon>
+        </div>
+        <div class="card-text">
+          <h3>Mode Latihan</h3>
+          <p>Belajar dan kenali tumpukan kartu materi secara bertahap dan santai.</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow-icon"></ion-icon>
+      </div>
+    </ion-card>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    <!-- MODE UJI KOMPETENSI -->
+    <ion-card class="menu-card ujian-card" button routerLink="/tabs/tab3" detail="false">
+      <div class="card-layout">
+        <div class="icon-wrapper">
+          <ion-icon name="school"></ion-icon>
+        </div>
+        <div class="card-text">
+          <h3>Ujian Kompetensi</h3>
+          <p>Tantang dirimu dengan waktu! Uji ketepatan dan kecepatan hafalanmu.</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow-icon"></ion-icon>
+      </div>
+    </ion-card>   
+  </div>
 </ion-content>
